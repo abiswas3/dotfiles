@@ -1,0 +1,4 @@
+# Terminal applications already show completion and approval state in-pane.
+# Keep their desktop notifications out of the way.
+[app-name=kitty]
+invisible=1
