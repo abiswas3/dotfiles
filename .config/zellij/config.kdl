@@ -165,7 +165,7 @@ keybinds clear-defaults=true {
         bind "Super o" { MoveTab "right"; }
         bind "Super p" { TogglePaneInGroup; }
         bind "Super Shift p" { ToggleGroupMarking; }
-        // Ctrl q is the leader (see below); quit by closing panes or `zellij kill-session`
+        // Ctrl+Q is the Zellij leader (see below)
     }
     shared_except "locked" "move" {
         bind "Ctrl h" { SwitchToMode "move"; }
@@ -184,7 +184,7 @@ keybinds clear-defaults=true {
         bind "Super l" { MoveFocusOrTab "right"; }
     }
     shared_except "locked" "scroll" "search" "tmux" {
-        bind "Ctrl w" { SwitchToMode "tmux"; }
+        bind "Ctrl q" { SwitchToMode "tmux"; }
     }
     shared_except "locked" "scroll" "search" {
         bind "Ctrl s" { SwitchToMode "scroll"; }
@@ -242,7 +242,7 @@ keybinds clear-defaults=true {
     shared_among "session" "tmux" {
         bind "d" { Detach; }
     }
-    // Leader = Ctrl q. Pane binds mirror the old wezterm setup;
+    // Leader = Ctrl+Q. Pane binds mirror the old wezterm setup;
     // everything else uses tmux-standard conventions.
     tmux {
         // --- Splits (wezterm: = side-by-side, - stacked) + tmux aliases (% and ") ---
@@ -256,7 +256,7 @@ keybinds clear-defaults=true {
         bind "j" { MoveFocus "down"; SwitchToMode "normal"; }
         bind "k" { MoveFocus "up"; SwitchToMode "normal"; }
         bind "l" { MoveFocus "right"; SwitchToMode "normal"; }
-        bind "o" { FocusNextPane; }
+        bind "o" { FocusNextPane; SwitchToMode "normal"; }
 
         // --- Resize panes (wezterm: leader + arrows) ---
         bind "left" { Resize "Increase left"; SwitchToMode "normal"; }
@@ -291,11 +291,11 @@ keybinds clear-defaults=true {
 
         // --- Misc (tmux standards) ---
         bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
-        bind "space" { NextSwapLayout; }
+        bind "space" { NextSwapLayout; SwitchToMode "normal"; }
         bind "[" { SwitchToMode "scroll"; }
         // x = close pane (shared with pane mode), d = detach (shared with session mode)
         bind "q" { Quit; }
-        // Press leader twice to send a literal Ctrl-q to the shell
+        // Press leader twice to send a literal Ctrl+Q to the application
         bind "Ctrl q" { Write 17; SwitchToMode "normal"; }
     }
 }
@@ -334,7 +334,7 @@ web_client {
 //   - true
 //   - false (Default)
 // 
-// simplified_ui true
+simplified_ui true
  
 // Enable OSC8 hyperlink output
 // Options:
@@ -346,7 +346,7 @@ web_client {
 // Choose the theme that is specified in the themes section.
 // Default: default
 // 
-// theme "dracula"
+theme "onedark"
  
 // Theme to use when the host terminal reports a dark color palette.
 // Requires `theme_light` to also be set; otherwise `theme` is used.
@@ -375,7 +375,7 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 // 
-// default_layout "compact"
+default_layout "default"
  
 // The folder in which Zellij will look for layouts
 // (Requires restart)
@@ -401,7 +401,8 @@ default_mode "normal"
 //   - true (default, enabled)
 //   - false
 // 
-// pane_frames false
+pane_frames true
+pane_frame_style "titles"
  
 // When attaching to an existing session with other users,
 // should the session be mirrored (true)

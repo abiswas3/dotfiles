@@ -1,6 +1,5 @@
 return {
-
-    -- Default colorscheme.
+    -- Startup default.
     {
         'navarasu/onedark.nvim',
         priority = 1000, -- make sure to load this before all the other start plugins
@@ -37,7 +36,7 @@ return {
 
                     -- markdown
                     ['@@keyword.directive.markdown'] = { fg = '@blue' },
-                    ['@spell.markdown '] = { fg = '#FFFFF0' },
+                    -- Let prose inherit OneDark's softer Normal foreground.
                     ['@spell.latex '] = { fg = '#FFFFF0' },
                     ['@markup.heading.2.markdown'] = { fg = '$yellow' },
                     ['@markup.heading.3.markdown'] = { fg = '$red' },
@@ -56,6 +55,63 @@ return {
                 },
             }
             require('onedark').load()
+
+            local themes = {
+                { name = 'OneDark', colorscheme = 'onedark' },
+                { name = 'Carbonfox', colorscheme = 'carbonfox' },
+                { name = 'Chocolatier', colorscheme = 'chocolatier' },
+                { name = 'Gruvbox Soft', colorscheme = 'gruvbox' },
+                { name = 'Dracula', colorscheme = 'dracula' },
+                { name = 'Dracula Soft', colorscheme = 'dracula-soft' },
+            }
+
+            vim.keymap.set('n', '<leader>cs', function()
+                vim.ui.select(themes, {
+                    prompt = 'Choose a colorscheme',
+                    format_item = function(theme)
+                        return theme.name
+                    end,
+                }, function(theme)
+                    if theme then
+                        vim.cmd.colorscheme(theme.colorscheme)
+                    end
+                end)
+            end, { desc = 'Choose colorscheme' })
+        end,
+    },
+
+    -- Optional warm themes. They are configured at startup but only applied
+    -- when selected with :colorscheme, so OneDark remains the default.
+    {
+        'EdenEast/nightfox.nvim',
+        config = function()
+            require('nightfox').setup {
+                options = {
+                    transparent = false,
+                },
+            }
+        end,
+    },
+    {
+        'qaptoR-nvim/chocolatier.nvim',
+        config = function()
+            require('chocolatier').setup {
+                contrast = 'soft',
+            }
+        end,
+    },
+    {
+        'ellisonleao/gruvbox.nvim',
+        config = function()
+            require('gruvbox').setup {
+                contrast = 'soft',
+            }
+        end,
+    },
+    {
+        'Mofiqul/dracula.nvim',
+        config = function()
+            require('dracula').setup {}
         end,
     },
 }
