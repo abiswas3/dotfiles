@@ -67,7 +67,6 @@ local clipboardHistory = "cliphist list | rofi -dmenu | cliphist decode | wl-cop
 hl.on("hyprland.start", function()
   hl.exec_cmd("waybar")
   hl.exec_cmd("wpaperd -d")
-  hl.exec_cmd("mako")                                   -- notification daemon
   hl.exec_cmd("systemctl --user start hyprpolkitagent") -- GUI auth prompts
   hl.exec_cmd("hypridle")                               -- idle -> lock/dpms
   hl.exec_cmd("wl-paste --watch cliphist store")        -- clipboard history (Alt+Shift+C)
