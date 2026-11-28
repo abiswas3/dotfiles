@@ -110,6 +110,15 @@ return {
         -- Must be called here (after lspconfig registers the config) to stick.
         vim.lsp.enable('rust_analyzer', false)
 
+        -- C (clangd) and Python (pyright, ruff) come from the system package manager,
+        -- not Mason, so only enable a server if its program exists on this machine.
+        for _, server in ipairs { 'clangd', 'pyright', 'ruff' } do
+            local cmd = (vim.lsp.config[server] or {}).cmd
+            if type(cmd) == 'table' and vim.fn.executable(cmd[1]) == 1 then
+                vim.lsp.enable(server)
+            end
+        end
+
         -- Add texlab for LaTeX support in Markdown
         vim.lsp.config('texlab', {
             filetypes = { 'tex', 'plaintex', 'bib', 'markdown' },
