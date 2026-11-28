@@ -23,7 +23,9 @@ return {
                         -- Use the Rustup component directly.  This avoids
                         -- Mason's copy drifting from the active Rust toolchain.
                         -- Mac: rustup-init puts it in ~/.cargo/bin.
-                        -- Arch: the rustup package puts its proxies in /usr/bin (on PATH).
+                        -- Arch: rust-analyzer from PATH. The rustup package links rustc/cargo
+                        -- to /usr/bin/rustup but not rust-analyzer, so add that link by hand:
+                        --   ln -s /usr/bin/rustup /usr/local/bin/rust-analyzer
                         cmd = vim.fn.has 'macunix' == 1
                             and { vim.fn.expand '~/.cargo/bin/rust-analyzer' }
                             or { 'rust-analyzer' },
