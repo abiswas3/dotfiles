@@ -13,7 +13,8 @@ return {
       vim.g.vimtex_view_skim_sync = 1
       vim.g.vimtex_view_skim_activate = 1
     else
-      vim.g.vimtex_view_method = 'sioyek'
+      -- zathura_simple: the plain 'zathura' method relies on xdotool, which is X11-only (Hyprland is Wayland).
+      vim.g.vimtex_view_method = 'zathura_simple'
     end
 
     vim.g.vimtex_compiler_latexmk = {
