@@ -13,6 +13,17 @@ keymap.set('n', '<leader>sv', '<C-w>v', { desc = 'Split window vertically' })
 keymap.set('n', '<leader>sh', '<C-w>s', { desc = 'Split window horizontally' })
 keymap.set('n', '<leader>se', '<C-w>=', { desc = 'Make splits equal size' })
 keymap.set('n', '<leader>sx', '<cmd>close<CR>', { desc = 'Close current split' })
+-- Maximise / restore the current split (replaces vim-maximizer; restore makes all splits equal)
+keymap.set('n', '<leader>sm', function()
+    if vim.t.split_maximised then
+        vim.cmd.wincmd '='
+        vim.t.split_maximised = false
+    else
+        vim.cmd.wincmd '|'
+        vim.cmd.wincmd '_'
+        vim.t.split_maximised = true
+    end
+end, { desc = 'Maximize/restore a split' })
 
 -- Tab management
 keymap.set('n', '<leader>to', '<cmd>tabnew<CR>', { desc = 'Open new tab' })
@@ -43,6 +54,7 @@ keymap.set('n', '<leader>pc', function()
 end, { desc = 'ZenMode + Pencil OFF' })
 
 -- Git Fugitive bindings
+keymap.set('n', '<leader>lg', '<cmd>Git<CR>', { desc = 'Git status (fugitive; replaces lazygit)' })
 keymap.set('n', '<leader>gd', ':vertical Gdiffsplit!<CR>', { desc = 'Open vertical Git diff split' })
 keymap.set('n', '<leader>gh', ':diffget //2<CR>', { desc = 'Diffget from left (OURS)' })
 keymap.set('n', '<leader>gl', ':diffget //3<CR>', { desc = 'Diffget from right (THEIRS)' })

@@ -2,7 +2,6 @@ return {
     'williamboman/mason.nvim',
     dependencies = {
         'williamboman/mason-lspconfig.nvim',
-        'WhoIsSethDaniel/mason-tool-installer.nvim',
         'neovim/nvim-lspconfig',
     },
     config = function()
@@ -11,7 +10,6 @@ return {
 
         -- import mason-lspconfig
         local mason_lspconfig = require 'mason-lspconfig'
-        local mason_tool_installer = require 'mason-tool-installer'
 
         -- enable mason and configure icons
         mason.setup {
@@ -29,18 +27,10 @@ return {
             -- Rust Analyzer is installed through Rustup and managed by Rustaceanvim.
             ensure_installed = {
                 'lua_ls',
-                'html',
                 'tinymist',
                 'texlab',
             },
-            automatic_enable = { 'lua_ls', 'html', 'tinymist', 'texlab' },
-        }
-
-        mason_tool_installer.setup {
-            ensure_installed = {
-                'prettier', -- prettier formatter
-                'eslint_d',
-            },
+            automatic_enable = { 'lua_ls', 'tinymist', 'texlab' },
         }
     end,
 }

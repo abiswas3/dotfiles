@@ -7,11 +7,7 @@ return {
     dependencies = {
         'hrsh7th/cmp-path',     -- file system path completions
         'hrsh7th/cmp-omni',     -- VimTeX omni-completion (citations, refs)
-        {
-            'L3MON4D3/LuaSnip',
-            version = 'v2.*',
-            build = 'make install_jsregexp',
-        },
+        'L3MON4D3/LuaSnip',             -- configured in snipetts.lua
         'saadparwaiz1/cmp_luasnip',   -- luasnip completion source
         'rafamadriz/friendly-snippets', -- community snippet library
         'onsails/lspkind.nvim',         -- VS Code-style icons in completion menu
