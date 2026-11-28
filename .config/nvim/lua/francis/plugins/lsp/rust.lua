@@ -22,7 +22,11 @@ return {
                     server = {
                         -- Use the Rustup component directly.  This avoids
                         -- Mason's copy drifting from the active Rust toolchain.
-                        cmd = { vim.fn.expand '~/.cargo/bin/rust-analyzer' },
+                        -- Mac: rustup-init puts it in ~/.cargo/bin.
+                        -- Arch: the rustup package puts its proxies in /usr/bin (on PATH).
+                        cmd = vim.fn.has 'macunix' == 1
+                            and { vim.fn.expand '~/.cargo/bin/rust-analyzer' }
+                            or { 'rust-analyzer' },
                         capabilities = capabilities,
                         on_attach = function(_, bufnr)
                             vim.keymap.set('n', 'K', '<Cmd>RustLsp hover actions<CR>',
