@@ -54,7 +54,6 @@ keymap.set('n', '<leader>pc', function()
 end, { desc = 'ZenMode + Pencil OFF' })
 
 -- Git Fugitive bindings
-keymap.set('n', '<leader>lg', '<cmd>Git<CR>', { desc = 'Git status (fugitive; replaces lazygit)' })
 keymap.set('n', '<leader>gd', ':vertical Gdiffsplit!<CR>', { desc = 'Open vertical Git diff split' })
 keymap.set('n', '<leader>gh', ':diffget //2<CR>', { desc = 'Diffget from left (OURS)' })
 keymap.set('n', '<leader>gl', ':diffget //3<CR>', { desc = 'Diffget from right (THEIRS)' })
