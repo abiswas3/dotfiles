@@ -23,18 +23,71 @@ hl.monitor({
 
 hl.monitor({
   output = "DP-1",
-  mode = "preferred",
-  position = "auto",
-  scale = "2",
+  mode = "3440x1440@60",
+  position = "0x0",
+  scale = "1",
 })
 
 hl.monitor({
   output = "eDP-1",
   mode = "preferred",
-  position = "auto",
+  position = "3440x0",
   scale = "1",
   disabled = false,
 })
+
+-----------------------
+---- LAPTOP LID ----
+-----------------------
+-- Goal: when I close the laptop lid, the laptop panel (eDP-1) should be turned
+-- OFF completely, so Hyprland has only one monitor (the Dell, DP-1) and the
+-- workspace that lived on the laptop screen is no longer "active" anywhere.
+-- When I open the lid, the panel comes back on.
+--
+-- Background:
+--   * The lid is a "switch" input device. `hyprctl devices` lists it under
+--     "Switches" as "Lid Switch". The name below must match that exactly.
+--   * Without these binds, closing the lid does nothing in Hyprland: eDP-1
+--     stays enabled, and the system does not suspend either, because
+--     systemd-logind ignores the lid while an external monitor is connected.
+--   * `switch:on:...`  = the switch turned ON  = lid CLOSED.
+--     `switch:off:...` = the switch turned OFF = lid OPEN.
+--     (This is the usual meaning on laptops. If it's backwards on another
+--     machine, swap the two binds.)
+--   * { locked = true } makes the bind work even when the screen is locked
+--     (hyprlock), otherwise the lid would be ignored on the lock screen.
+--   * Docs/discussion I based this on:
+--       https://forum.hypr.land/t/disabling-a-monitor-with-the-new-lua-config/1600
+--       https://forum.hypr.land/t/recovery-from-zero-monitors-clamshell-mode-setup/1658
+--
+-- Known catch: reloading the config (saving this file) re-applies the monitor
+-- rules at the top, which turns eDP-1 back on, even if the lid is closed.
+-- Closing and reopening the lid fixes it.
+--
+-- Safety: this only ever disables eDP-1 (the laptop panel), never DP-1, so the
+-- Dell always stays on. Don't use this on a laptop with no external monitor,
+-- because then closing the lid would leave zero monitors.
+
+-- Lid CLOSED -> turn the laptop panel off.
+hl.bind("switch:on:Lid Switch", function()
+  hl.monitor({
+    output = "eDP-1",
+    disabled = true,
+  })
+end, { locked = true })
+
+-- Lid OPEN -> turn the laptop panel back on.
+-- These values must match the eDP-1 block in the MONITORS section above,
+-- so the panel returns to the same place: right of the Dell (x = 3440).
+hl.bind("switch:off:Lid Switch", function()
+  hl.monitor({
+    output = "eDP-1",
+    mode = "preferred",
+    position = "3440x0",
+    scale = "1",
+    disabled = false,
+  })
+end, { locked = true })
 
 ---------------------
 ---- MY PROGRAMS ----
