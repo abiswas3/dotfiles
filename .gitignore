@@ -20,3 +20,8 @@ install
 *.bakk
 /.config/autostart/morgen.desktop
 /.config/nvim/nvim.log
+/.config/CalendarTerminal
+/.config/home-gallery
+/.config/fish/completions/copilot.fish
+/bin
+/target/rust-analyzer/rust-analyzer/flycheck0

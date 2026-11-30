@@ -1,5 +1,5 @@
 -- Conform: Format-on-save using external formatters.
--- prettier (web).
+-- No external formatters yet: every language falls back to its LSP (rust-analyzer, clangd, ...).
 -- <leader>mp to manually format file or visual selection.
 return {
     'stevearc/conform.nvim',
@@ -8,19 +8,7 @@ return {
         local conform = require 'conform'
 
         conform.setup {
-            formatters_by_ft = {
-                javascript = { 'prettier' },
-                typescript = { 'prettier' },
-                javascriptreact = { 'prettier' },
-                typescriptreact = { 'prettier' },
-                svelte = { 'prettier' },
-                css = { 'prettier' },
-                html = { 'prettier' },
-                json = { 'prettier' },
-                yaml = { 'prettier' },
-                graphql = { 'prettier' },
-                liquid = { 'prettier' },
-            },
+            formatters_by_ft = {},
             format_on_save = {
                 lsp_fallback = true,
                 async = false,

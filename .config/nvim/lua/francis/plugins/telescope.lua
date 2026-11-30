@@ -13,16 +13,6 @@ return {
     config = function()
         local telescope = require 'telescope'
         local actions = require 'telescope.actions'
-        local transform_mod = require('telescope.actions.mt').transform_mod
-
-        local trouble = require 'trouble'
-        local trouble_telescope = require 'trouble.sources.telescope'
-
-        local custom_actions = transform_mod {
-            open_trouble_qflist = function()
-                trouble.toggle 'quickfix'
-            end,
-        }
 
         telescope.setup {
             defaults = {
@@ -31,8 +21,7 @@ return {
                     i = {
                         ['<C-k>'] = actions.move_selection_previous,
                         ['<C-j>'] = actions.move_selection_next,
-                        ['<C-q>'] = actions.send_selected_to_qflist + custom_actions.open_trouble_qflist,
-                        ['<C-t>'] = trouble_telescope.open,
+                        ['<C-q>'] = actions.send_selected_to_qflist + actions.open_qflist,
                         ['<C-v>'] = actions.select_vertical,
                         ['<C-x>'] = actions.select_horizontal,
                     },
@@ -82,6 +71,14 @@ return {
         keymap.set('n', '<leader>ft', '<cmd>TodoTelescope keywords=TODO,#TODO<cr>', { desc = 'Find todos' })
         keymap.set('n', '<leader>fx', '<cmd>TodoTelescope keywords=FIXME,HACK,TODO,NOTE,INPROGRESS,NEXT,WARN<cr>', { desc = 'Find fixme groups' })
         keymap.set('n', '<leader>fk', '<cmd>Telescope keymaps<cr>', { desc = 'Show Telescope keymaps' })
+
+        -- Same keys as the removed trouble.nvim and aerial.nvim, now via Telescope / built-in lists
+        keymap.set('n', '<leader>xw', '<cmd>Telescope diagnostics<cr>', { desc = 'Workspace diagnostics' })
+        keymap.set('n', '<leader>xd', '<cmd>Telescope diagnostics bufnr=0<cr>', { desc = 'Document diagnostics' })
+        keymap.set('n', '<leader>xq', '<cmd>copen<cr>', { desc = 'Open quickfix list' })
+        keymap.set('n', '<leader>xl', '<cmd>lopen<cr>', { desc = 'Open location list' })
+        keymap.set('n', '<leader>xt', '<cmd>TodoTelescope<cr>', { desc = 'Find all todo comments' })
+        keymap.set('n', '<leader>so', '<cmd>Telescope lsp_document_symbols<cr>', { desc = 'Document symbols' })
         keymap.set('n', '<leader>mt', insert_template, { desc = 'Insert markdown template' })
         keymap.set('n', '<leader>fm', 'gg/^---$<CR>j', { desc = 'Jump to frontmatter' })
         keymap.set('n', '<leader>fb', function()
