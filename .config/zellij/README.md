@@ -1,6 +1,6 @@
 # Zellij cheat sheet
 
-**Leader = `Ctrl+q`** (tmux-style prefix). Press the leader, release, then press the key below.
+**Leader = `Ctrl+q`**. Press the leader, release, then press the key below.
 Pane keys mirror the old wezterm setup; everything else follows tmux conventions.
 
 ## Panes
@@ -35,7 +35,7 @@ Pane keys mirror the old wezterm setup; everything else follows tmux conventions
 |------|-------------|
 | `Ctrl+q` `[` | Enter scroll / copy mode (`Esc` to exit) |
 | `Ctrl+q` `space` | Cycle layout (swap layout) |
-| `Ctrl+q` `Ctrl+q` | Send a literal `Ctrl+q` to the shell |
+| `Ctrl+q` `Ctrl+q` | Send a literal `Ctrl+q` to the application |
 
 ## From the command line
 | Command | Description |

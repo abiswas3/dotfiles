@@ -8,6 +8,10 @@ keymap.set('i', 'jk', '<ESC>', { desc = 'Exit insert mode with jk' })
 -- Clear search highlights
 keymap.set('n', '<leader>nh', ':nohl<CR>', { desc = 'Clear search highlights' })
 
+-- When writing Latex it helps for braces and parens to close.
+vim.keymap.set('i', '{', '{}<Left>')
+vim.keymap.set('i', '(', '()<Left>')
+
 -- Window management
 keymap.set('n', '<leader>sv', '<C-w>v', { desc = 'Split window vertically' })
 keymap.set('n', '<leader>sh', '<C-w>s', { desc = 'Split window horizontally' })
@@ -15,14 +19,14 @@ keymap.set('n', '<leader>se', '<C-w>=', { desc = 'Make splits equal size' })
 keymap.set('n', '<leader>sx', '<cmd>close<CR>', { desc = 'Close current split' })
 -- Maximise / restore the current split (replaces vim-maximizer; restore makes all splits equal)
 keymap.set('n', '<leader>sm', function()
-    if vim.t.split_maximised then
-        vim.cmd.wincmd '='
-        vim.t.split_maximised = false
-    else
-        vim.cmd.wincmd '|'
-        vim.cmd.wincmd '_'
-        vim.t.split_maximised = true
-    end
+  if vim.t.split_maximised then
+    vim.cmd.wincmd '='
+    vim.t.split_maximised = false
+  else
+    vim.cmd.wincmd '|'
+    vim.cmd.wincmd '_'
+    vim.t.split_maximised = true
+  end
 end, { desc = 'Maximize/restore a split' })
 
 -- Tab management
@@ -41,16 +45,16 @@ keymap.set('i', '<C-e>', '<C-o>$', opts)
 
 -- Toggle LSP inlay hints
 keymap.set('n', '<leader>ci', function()
-    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { 0 }, { 0 })
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { 0 }, { 0 })
 end, { desc = 'Toggle LSP inlay hints' })
 
 -- Writing mode: ZenMode + Pencil for distraction-free writing
 keymap.set('n', '<leader>pp', function()
-    vim.cmd 'ZenMode | Pencil'
+  vim.cmd 'ZenMode | Pencil'
 end, { desc = 'ZenMode + Pencil ON' })
 
 keymap.set('n', '<leader>pc', function()
-    vim.cmd 'close | PencilOff'
+  vim.cmd 'close | PencilOff'
 end, { desc = 'ZenMode + Pencil OFF' })
 
 -- Git Fugitive bindings
@@ -64,24 +68,24 @@ keymap.set('n', '<leader>gP', ':diffput //3<CR>', { desc = 'Diffput to right (TH
 local cycle_keywords = { 'TODO', 'NEXT', 'INPROGRESS', 'DONE' }
 
 local function toggle_todo_right()
-    local line = vim.api.nvim_get_current_line()
-    local found = false
+  local line = vim.api.nvim_get_current_line()
+  local found = false
 
-    for i, kw in ipairs(cycle_keywords) do
-        if line:match(kw) then
-            local next_kw = cycle_keywords[(i % #cycle_keywords) + 1]
-            line = line:gsub(kw .. '[:]?%s*', '')
-            line = line .. ' ' .. next_kw .. ':'
-            vim.api.nvim_set_current_line(line)
-            found = true
-            break
-        end
+  for i, kw in ipairs(cycle_keywords) do
+    if line:match(kw) then
+      local next_kw = cycle_keywords[(i % #cycle_keywords) + 1]
+      line = line:gsub(kw .. '[:]?%s*', '')
+      line = line .. ' ' .. next_kw .. ':'
+      vim.api.nvim_set_current_line(line)
+      found = true
+      break
     end
+  end
 
-    if not found then
-        line = line .. ' TODO:'
-        vim.api.nvim_set_current_line(line)
-    end
+  if not found then
+    line = line .. ' TODO:'
+    vim.api.nvim_set_current_line(line)
+  end
 end
 
 -- currently disabled
@@ -89,70 +93,70 @@ end
 
 -- Mark a checklist item as DONE with a timestamp
 local function mark_task_done_with_timestamp()
-    local line = vim.api.nvim_get_current_line()
-    local timestamp = os.date '%Y-%m-%d %H:%M'
+  local line = vim.api.nvim_get_current_line()
+  local timestamp = os.date '%Y-%m-%d %H:%M'
 
-    if line:match '^%s*%- %[ %]' then
-        line = line:gsub('%- %[ %]', '- [x]')
+  if line:match '^%s*%- %[ %]' then
+    line = line:gsub('%- %[ %]', '- [x]')
 
-        for _, kw in ipairs { 'TODO', 'NEXT', 'INPROGRESS' } do
-            if line:match(kw .. ':') then
-                line = line:gsub(kw .. ':', 'DONE:')
-                break
-            end
-        end
-
-        line = line .. ' | DONE: ' .. timestamp
-        vim.api.nvim_set_current_line(line)
+    for _, kw in ipairs { 'TODO', 'NEXT', 'INPROGRESS' } do
+      if line:match(kw .. ':') then
+        line = line:gsub(kw .. ':', 'DONE:')
+        break
+      end
     end
+
+    line = line .. ' | DONE: ' .. timestamp
+    vim.api.nvim_set_current_line(line)
+  end
 end
 
 -- keymap.set('n', '<leader>td', mark_task_done_with_timestamp, { desc = 'Mark task DONE with timestamp' })
 
 -- Move all DONE tasks to the bottom of the buffer
 local function move_done_to_bottom()
-    local bufnr = vim.api.nvim_get_current_buf()
-    local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
-    local new_lines = {}
-    local done_lines = {}
+  local bufnr = vim.api.nvim_get_current_buf()
+  local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
+  local new_lines = {}
+  local done_lines = {}
 
-    for _, line in ipairs(lines) do
-        if line:match '^%s*%- %[x%] DONE:' then
-            table.insert(done_lines, line)
-        else
-            table.insert(new_lines, line)
-        end
+  for _, line in ipairs(lines) do
+    if line:match '^%s*%- %[x%] DONE:' then
+      table.insert(done_lines, line)
+    else
+      table.insert(new_lines, line)
     end
+  end
 
-    if #done_lines > 0 then
-        table.insert(new_lines, '')
-        table.insert(new_lines, '')
-        table.insert(new_lines, '')
-    end
+  if #done_lines > 0 then
+    table.insert(new_lines, '')
+    table.insert(new_lines, '')
+    table.insert(new_lines, '')
+  end
 
-    for _, line in ipairs(done_lines) do
-        table.insert(new_lines, line)
-    end
+  for _, line in ipairs(done_lines) do
+    table.insert(new_lines, line)
+  end
 
-    vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, new_lines)
+  vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, new_lines)
 end
 
 -- keymap.set('n', '<leader>db', move_done_to_bottom, { desc = 'Move DONE tasks to bottom' })
 
 -- Show and copy full file path to clipboard
 keymap.set('n', '<leader>fp', function()
-    local full_path = vim.fn.expand '%:p'
-    print(full_path)
-    vim.fn.setreg('+', full_path)
-    vim.notify('Copied: ' .. full_path, vim.log.levels.INFO)
+  local full_path = vim.fn.expand '%:p'
+  print(full_path)
+  vim.fn.setreg('+', full_path)
+  vim.notify('Copied: ' .. full_path, vim.log.levels.INFO)
 end, { desc = 'Show and copy full file path' })
 
 -- Show and copy full file path with line number to clipboard
 keymap.set('n', '<leader>lp', function()
-    local full_path = vim.fn.expand '%:p' .. ':' .. vim.fn.line '.'
-    print(full_path)
-    vim.fn.setreg('+', full_path)
-    vim.notify('Copied: ' .. full_path, vim.log.levels.INFO)
+  local full_path = vim.fn.expand '%:p' .. ':' .. vim.fn.line '.'
+  print(full_path)
+  vim.fn.setreg('+', full_path)
+  vim.notify('Copied: ' .. full_path, vim.log.levels.INFO)
 end, { desc = 'Show and copy full file path with line number' })
 
 -- Insert a markdown checklist item
@@ -164,5 +168,5 @@ end, { desc = 'Show and copy full file path with line number' })
 
 -- Generate a Rust docstring via neogen
 keymap.set('n', '<leader>rd', function()
-    require('neogen').generate { type = 'func' }
+  require('neogen').generate { type = 'func' }
 end, { desc = 'Rust docstring (placeholders)' })
