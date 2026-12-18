@@ -72,9 +72,6 @@ return {
         keymap.set('n', '<leader>fx', '<cmd>TodoTelescope keywords=FIXME,HACK,TODO,NOTE,INPROGRESS,NEXT,WARN<cr>', { desc = 'Find fixme groups' })
         keymap.set('n', '<leader>fk', '<cmd>Telescope keymaps<cr>', { desc = 'Show Telescope keymaps' })
 
-        -- Same keys as the removed trouble.nvim, now via Telescope / built-in lists
-        keymap.set('n', '<leader>xw', '<cmd>Telescope diagnostics<cr>', { desc = 'Workspace diagnostics' })
-        keymap.set('n', '<leader>xd', '<cmd>Telescope diagnostics bufnr=0<cr>', { desc = 'Document diagnostics' })
         keymap.set('n', '<leader>xq', '<cmd>copen<cr>', { desc = 'Open quickfix list' })
         keymap.set('n', '<leader>xl', '<cmd>lopen<cr>', { desc = 'Open location list' })
         keymap.set('n', '<leader>xt', '<cmd>TodoTelescope<cr>', { desc = 'Find all todo comments' })
