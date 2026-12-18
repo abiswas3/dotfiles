@@ -1,9 +1,11 @@
+> ![Warning]
+> This document is entirely ai generated, and is likely outdated.
+> It should not be taken seriously
+
 # Writing a Neovim Plugin in Lua: A Theme Picker
 
-This walks through how the theme picker in `colourscheme.lua` works. It's a
-small, self-contained example of everything you need to write your own Neovim
-functionality: data, functions, Telescope integration, keymaps, and lazy.nvim
-wiring.
+This walkthrough builds a standalone theme picker using Lua, Telescope, keymaps,
+and lazy.nvim.
 
 ## Where Do Themes Come From?
 

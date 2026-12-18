@@ -34,7 +34,7 @@ init.lua
 │   │   ├── auto-sessions.lua     # Session save/restore
 │   │   ├── buffer_line.lua       # Tab bar
 │   │   ├── cmp.lua               # Autocompletion engine
-│   │   ├── colourscheme.lua      # OneDark Pro theme
+│   │   ├── colourscheme.lua      # All the themes and an option to select default theme
 │   │   ├── css-colours.lua       # Inline color previews
 │   │   ├── dressing.lua          # Better UI for inputs and selections
 │   │   ├── file_explorer.lua     # nvim-tree sidebar
@@ -64,6 +64,7 @@ init.lua
 │   │       ├── rust.lua          # Rust (rustaceanvim and crates)
 │   │       ├── lean.lua          # Lean 4 theorem prover
 │   │       ├── doc-symbols.lua   # Aerial symbol outline
+    |       |-- colours           # Some themes do not give LSP colours (look at my one-dark for how i manage)
 │   │       └── lazy_git.lua      # LazyGit floating window
 │   │
 ├── after/syntax/

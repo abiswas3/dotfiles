@@ -16,7 +16,8 @@ return {
                 -- usable on small screens yet never wider than the old 50.
                 -- Evaluated each time the tree opens, so it adapts per session.
                 width = 30,
-                relativenumber = true,
+                number = false,
+                relativenumber = false,
             },
             renderer = {
                 indent_markers = { enable = true },

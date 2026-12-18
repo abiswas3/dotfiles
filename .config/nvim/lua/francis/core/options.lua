@@ -5,6 +5,10 @@ local opt = vim.opt
 
 opt.relativenumber = true
 opt.number = true
+-- Keep signs and fold markers, then show absolute numbers and cursor distances.
+opt.statuscolumn = [[%C%s%=%{&number && !v:virtnum ? v:lnum : ''}]]
+    .. [[%{&relativenumber && !v:virtnum ? printf(' %3d', v:relnum) : ''}]]
+    .. [[%{&number || &relativenumber ? ' ' : ''}]]
 opt.scrolloff = 10
 
 -- tabs & indentation
