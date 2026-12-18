@@ -34,7 +34,7 @@ init.lua
 │   │   ├── auto-sessions.lua     # Session save/restore
 │   │   ├── buffer_line.lua       # Tab bar
 │   │   ├── cmp.lua               # Autocompletion engine
-│   │   ├── colourscheme.lua      # OneDark Pro theme
+│   │   ├── colourscheme.lua      # All the themes and an option to select default theme
 │   │   ├── css-colours.lua       # Inline color previews
 │   │   ├── dressing.lua          # Better UI for inputs and selections
 │   │   ├── file_explorer.lua     # nvim-tree sidebar
