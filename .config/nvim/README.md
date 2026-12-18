@@ -64,6 +64,7 @@ init.lua
 │   │       ├── rust.lua          # Rust (rustaceanvim and crates)
 │   │       ├── lean.lua          # Lean 4 theorem prover
 │   │       ├── doc-symbols.lua   # Aerial symbol outline
+    |       |-- colours           # Some themes do not give LSP colours (look at my one-dark for how i manage)
 │   │       └── lazy_git.lua      # LazyGit floating window
 │   │
 ├── after/syntax/
