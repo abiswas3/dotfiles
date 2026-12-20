@@ -1,3 +1,14 @@
+local function gh_action_with_item(name, desc)
+  return {
+    desc = desc,
+    action = function(picker, item, action)
+      if item then
+        return require('snacks.picker.source.gh').actions[name].action(picker, item, action)
+      end
+    end,
+  }
+end
+
 return {
   'folke/snacks.nvim',
   opts = {
@@ -27,6 +38,10 @@ return {
       scratch = { height = 15 },
     },
     picker = {
+      actions = {
+        gh_actions = gh_action_with_item('gh_actions', 'Show available actions'),
+        gh_perform_action = gh_action_with_item('gh_perform_action', 'Perform GitHub action'),
+      },
       sources = {
         gh_issue = { state = 'open', live = true },
         gh_pr = { state = 'open', live = true },
