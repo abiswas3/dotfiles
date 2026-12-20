@@ -4,6 +4,7 @@ local has_ignore_aware_finder = vim.fn.executable('fd') == 1
 
 local function insert_template()
   local directory = vim.fn.stdpath 'config' .. '/templates/markdown'
+  local buffer = vim.api.nvim_get_current_buf()
   vim.fn.mkdir(directory, 'p')
 
   Snacks.picker.files {
@@ -13,14 +14,18 @@ local function insert_template()
     confirm = function(picker, item)
       if not item then return end
 
-      local path = Snacks.picker.util.path(item)
+      local template = table.concat(vim.fn.readfile(Snacks.picker.util.path(item)), '\n')
       picker:close()
-      vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.fn.readfile(path))
+      vim.schedule(function()
+        if vim.api.nvim_get_current_buf() ~= buffer then return end
 
-      local today = os.date '%Y-%m-%d'
-      vim.cmd('silent! %s/\\${\\d\\+:' .. today .. '}/' .. today .. '/ge')
-      vim.cmd 'normal! gg'
-      vim.fn.search('${1:', 'c')
+        local last_row = vim.api.nvim_buf_line_count(buffer) - 1
+        local last_line = vim.api.nvim_buf_get_lines(buffer, last_row, last_row + 1, false)[1]
+        require('luasnip').lsp_expand(template, {
+          pos = { 0, 0 },
+          clear_region = { from = { 0, 0 }, to = { last_row, #last_line } },
+        })
+      end)
     end,
   }
 end

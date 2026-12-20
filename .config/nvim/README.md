@@ -71,8 +71,9 @@ init.lua
 │
 ├── spell/                        # Spell check dictionary
 │
-└── templates/markdown/           # Markdown templates for <leader>mt
+└── templates/markdown/           # LuaSnip templates for <leader>mt
     ├── blog.md
+    ├── journal.md
     └── project.md
 ```
 
@@ -248,6 +249,8 @@ Leader key is **Space**.
 | `<leader>ff` | Find files while respecting ignore rules |
 | `<leader>fF` | Find files including hidden and ignored ones |
 | `<leader>fs` | Live grep |
+| `<leader>mt` | Expand a Markdown template |
+| `<leader>ms` | Browse and expand snippets for the current filetype |
 | `<leader>ee` | Toggle file explorer |
 | `<leader>lg` | Open LazyGit |
 | `<leader>gs` / `<leader>gD` | Browse Git status / diff |
