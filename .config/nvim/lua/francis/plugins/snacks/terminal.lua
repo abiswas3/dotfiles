@@ -15,7 +15,13 @@ return {
     {
       '<leader>ot',
       function()
-        Snacks.terminal.toggle()
+        Snacks.terminal.toggle(nil, {
+          win = {
+            keys = {
+              hide_terminal = { '<leader>ot', 'hide', mode = 't', desc = 'Hide floating terminal' },
+            },
+          },
+        })
       end,
       desc = 'Toggle floating terminal',
     },

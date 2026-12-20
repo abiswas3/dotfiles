@@ -1,5 +1,14 @@
+local function open_lazygit()
+  local cwd = vim.fn.getcwd()
+  local root = Snacks.git.get_root(cwd) or Snacks.git.get_root()
+  Snacks.lazygit { cwd = root or cwd }
+end
+
 return {
   'folke/snacks.nvim',
+  init = function()
+    vim.api.nvim_create_user_command('LazyGit', open_lazygit, { desc = 'Open LazyGit' })
+  end,
   opts = {
     lazygit = {
       enabled = true,
@@ -25,6 +34,6 @@ return {
     },
   },
   keys = {
-    { '<leader>lg', function() Snacks.lazygit() end, desc = 'LazyGit' },
+    { '<leader>lg', open_lazygit, desc = 'LazyGit' },
   },
 }
