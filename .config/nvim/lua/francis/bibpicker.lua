@@ -1,7 +1,7 @@
 -- bibpicker: search the master library.bib and copy entries into the current project's own .bib.
 --
--- <leader>fb opens a Telescope picker over the library. In the picker:
---   <CR>   copy the entry into the project's .bib (unless its key is already there) and insert the key at the cursor
+-- <leader>fb opens Snacks Picker over the library. In the picker:
+--   <CR>   copy the entry into the project's .bib (unless it is already there) and insert \citep{key} at the cursor
 --   <C-y>  only copy the entry
 --   <Tab>  mark several entries first; <CR> then handles all of them
 -- The library is never modified. Its path is $BIB_LIBRARY, or vim.g.bib_library, or ~/Papers/library.bib.
@@ -210,8 +210,8 @@ function M.add_entry(entry, path)
     return 'added', entry.key
 end
 
--- Add the entries to `path`; with `insert_keys` also put their keys at the cursor, comma separated.
-local function add_entries(picked, path, insert_keys)
+-- Add the entries to `path` and optionally insert one citation with all their keys.
+local function add_entries(picked, path, insert_citation)
     local counts = { added = 0, present = 0 }
     local keys = {}
     for _, entry in ipairs(picked) do
@@ -229,8 +229,9 @@ local function add_entries(picked, path, insert_keys)
         end
         table.insert(keys, key)
     end
-    if insert_keys then
-        vim.api.nvim_put({ table.concat(keys, ',') }, 'c', false, true)
+    if insert_citation then
+        local citation = '\\citep{' .. table.concat(keys, ',') .. '}'
+        vim.api.nvim_put({ citation }, 'c', false, true)
     end
     vim.notify(string.format('%d added to %s, %d already there', counts.added, vim.fn.fnamemodify(path, ':~:.'), counts.present))
 end
@@ -254,74 +255,62 @@ function M.open()
         bibs = M.project_bibs(project())
     end
 
-    local pickers = require 'telescope.pickers'
-    local finders = require 'telescope.finders'
-    local conf = require('telescope.config').values
-    local previewers = require 'telescope.previewers'
-    local actions = require 'telescope.actions'
-    local action_state = require 'telescope.actions.state'
+    local function choose(picker, insert_citation)
+        local picked = vim.tbl_map(function(item)
+            return item.entry
+        end, picker:selected { fallback = true })
+        if #picked == 0 then
+            return
+        end
+        picker:close()
+        insert_citation = insert_citation and filetype ~= 'bib' and filetype ~= 'bibtex'
+        vim.schedule(function()
+            if #bibs == 0 then
+                vim.notify('bibpicker: found no .bib file for this project (\\addbibresource, \\bibliography or references.bib)', vim.log.levels.ERROR)
+            elseif #bibs == 1 then
+                add_entries(picked, bibs[1], insert_citation)
+            else
+                vim.ui.select(bibs, {
+                    prompt = 'Add to which .bib?',
+                    format_item = function(p)
+                        return vim.fn.fnamemodify(p, ':~:.')
+                    end,
+                }, function(choice)
+                    if choice then
+                        add_entries(picked, choice, insert_citation)
+                    end
+                end)
+            end
+        end)
+    end
 
-    pickers
-        .new({}, {
-            prompt_title = 'library.bib (' .. #entries .. ' entries)',
-            finder = finders.new_table {
-                results = entries,
-                entry_maker = function(e)
-                    return { value = e, display = e.display, ordinal = e.ordinal }
-                end,
-            },
-            sorter = conf.generic_sorter {},
-            previewer = previewers.new_buffer_previewer {
-                title = 'Entry',
-                define_preview = function(self, entry)
-                    vim.api.nvim_buf_set_lines(self.state.bufnr, 0, -1, false, vim.split(entry.value.text, '\n', { plain = true }))
-                    vim.bo[self.state.bufnr].filetype = 'bib'
-                end,
-            },
-            attach_mappings = function(prompt_bufnr, map)
-                local function choose(insert_keys)
-                    local picked = {}
-                    for _, s in ipairs(action_state.get_current_picker(prompt_bufnr):get_multi_selection()) do
-                        table.insert(picked, s.value)
-                    end
-                    if #picked == 0 then
-                        local s = action_state.get_selected_entry()
-                        if not s then
-                            return
-                        end
-                        picked = { s.value }
-                    end
-                    actions.close(prompt_bufnr)
-                    insert_keys = insert_keys and filetype ~= 'bib' and filetype ~= 'bibtex'
-                    vim.schedule(function()
-                        if #bibs == 0 then
-                            vim.notify('bibpicker: found no .bib file for this project (\\addbibresource, \\bibliography or references.bib)', vim.log.levels.ERROR)
-                        elseif #bibs == 1 then
-                            add_entries(picked, bibs[1], insert_keys)
-                        else
-                            vim.ui.select(bibs, {
-                                prompt = 'Add to which .bib?',
-                                format_item = function(p)
-                                    return vim.fn.fnamemodify(p, ':~:.')
-                                end,
-                            }, function(choice)
-                                if choice then
-                                    add_entries(picked, choice, insert_keys)
-                                end
-                            end)
-                        end
-                    end)
-                end
-                actions.select_default:replace(function()
-                    choose(true)
-                end)
-                map({ 'i', 'n' }, '<C-y>', function()
-                    choose(false)
-                end)
-                return true
+    Snacks.picker {
+        title = 'library.bib (' .. #entries .. ' entries)',
+        main = { current = true },
+        items = vim.tbl_map(function(entry)
+            return {
+                text = entry.ordinal,
+                entry = entry,
+                preview = { text = entry.text, ft = 'bib', loc = false },
+            }
+        end, entries),
+        format = function(item)
+            return { { item.entry.display } }
+        end,
+        preview = 'preview',
+        confirm = function(picker)
+            choose(picker, true)
+        end,
+        actions = {
+            copy_entry = function(picker)
+                choose(picker, false)
             end,
-        })
-        :find()
+        },
+        win = {
+            input = { keys = { ['<c-y>'] = { 'copy_entry', mode = { 'i', 'n' } } } },
+            list = { keys = { ['<c-y>'] = 'copy_entry' } },
+        },
+    }
 end
 
 return M

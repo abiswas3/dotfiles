@@ -6,6 +6,17 @@ return {
         'folke/todo-comments.nvim',
         event = { 'BufReadPre', 'BufNewFile' },
         dependencies = { 'nvim-lua/plenary.nvim' },
+        keys = {
+            { '<leader>ft', function() Snacks.picker.todo_comments { keywords = { 'TODO', '#TODO' } } end, desc = 'Find todos' },
+            {
+                '<leader>fx',
+                function()
+                    Snacks.picker.todo_comments { keywords = { 'FIXME', 'HACK', 'TODO', 'NOTE', 'INPROGRESS', 'NEXT', 'WARN' } }
+                end,
+                desc = 'Find fixme groups',
+            },
+            { '<leader>xt', function() Snacks.picker.todo_comments() end, desc = 'Find all todo comments' },
+        },
         config = function()
             local todo_comments = require 'todo-comments'
 
@@ -33,11 +44,12 @@ return {
                     multiline_pattern = '^.',
                     multiline_context = 10,
                     before = '',
-                    keyword = 'wide_bg',
+                    keyword = 'bg', -- Keep the highlight within the line when the tag ends it
                     after = 'fg',
-                    pattern = [[.*<(KEYWORDS)\s*:]],
+                    pattern = [[.*<(KEYWORDS)>\s*:?]],
                     max_line_len = 400,
                 },
+                search = { pattern = [[\b(KEYWORDS)\b]] },
                 colors = {
                     error = { '#EE4B2B' },
                     warning = { '#FFB86C' },

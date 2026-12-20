@@ -49,7 +49,7 @@ init.lua
 │   │   ├── split-maximise.lua    # Maximize/restore splits
 │   │   ├── substitute.lua        # Substitute-with-motion operator
 │   │   ├── surround.lua          # Add/change/delete surrounding pairs
-│   │   ├── telescope.lua         # Fuzzy finder
+│   │   ├── snacks/               # Picker, input, notifications, terminal, LazyGit, and GitHub
 │   │   ├── todo.lua              # TODO/DONE/FIXME highlighting
 │   │   ├── tree-sitter.lua       # Syntax/indent via AST + theorem highlights
 │   │   ├── trouble.lua           # Diagnostics viewer
@@ -64,8 +64,7 @@ init.lua
 │   │       ├── rust.lua          # Rust (rustaceanvim and crates)
 │   │       ├── lean.lua          # Lean 4 theorem prover
 │   │       ├── doc-symbols.lua   # Aerial symbol outline
-    |       |-- colours           # Some themes do not give LSP colours (look at my one-dark for how i manage)
-│   │       └── lazy_git.lua      # LazyGit floating window
+│   │       └── colours.lua      # LSP highlights for colorschemes
 │   │
 ├── after/syntax/
 │   └── markdown.vim              # Additional markdown syntax rules
@@ -135,7 +134,8 @@ candidates are excluded.
 - [`lewis6991/gitsigns.nvim`](https://github.com/lewis6991/gitsigns.nvim) adds Git change indicators and hunk actions.
 - [`lukas-reineke/indent-blankline.nvim`](https://github.com/lukas-reineke/indent-blankline.nvim) draws indentation guides.
 - [`folke/lazy.nvim`](https://github.com/folke/lazy.nvim) installs, pins, and lazy-loads the plugin set.
-- [`kdheepak/lazygit.nvim`](https://github.com/kdheepak/lazygit.nvim) opens LazyGit inside Neovim.
+- [Snacks LazyGit](https://github.com/folke/snacks.nvim/blob/main/docs/lazygit.md) opens LazyGit inside Neovim.
+- [Snacks GitHub](https://github.com/folke/snacks.nvim/blob/main/docs/gh.md) browses issues and pull requests using `gh`.
 - [`Julian/lean.nvim`](https://github.com/Julian/lean.nvim) integrates the Lean 4 language server and goal view.
 - [`onsails/lspkind.nvim`](https://github.com/onsails/lspkind.nvim) adds kind icons to completion entries.
 - [`nvim-lualine/lualine.nvim`](https://github.com/nvim-lualine/lualine.nvim) renders the statusline.
@@ -159,8 +159,7 @@ candidates are excluded.
 - [`rust-lang/rust.vim`](https://github.com/rust-lang/rust.vim) adds Rust filetype support and rustfmt integration.
 - [`mrcjkb/rustaceanvim`](https://github.com/mrcjkb/rustaceanvim) configures Rust Analyzer and Rust debugging support.
 - [`gbprod/substitute.nvim`](https://github.com/gbprod/substitute.nvim) replaces text using motions and selections.
-- [`nvim-telescope/telescope-fzf-native.nvim`](https://github.com/nvim-telescope/telescope-fzf-native.nvim) accelerates Telescope sorting with native FZF.
-- [`nvim-telescope/telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) provides fuzzy finding for files, text, and LSP data.
+- [Snacks Picker](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md) searches files, text, and LSP data.
 - [`folke/todo-comments.nvim`](https://github.com/folke/todo-comments.nvim) highlights and searches TODO-style annotations.
 - [`folke/trouble.nvim`](https://github.com/folke/trouble.nvim) presents diagnostics, quickfix items, and lists in a panel.
 - [`chomosuke/typst-preview.nvim`](https://github.com/chomosuke/typst-preview.nvim) provides live previews for Typst documents.
@@ -246,12 +245,20 @@ Leader key is **Space**.
 | Keymap | Action |
 |---|---|
 | `jk` | Exit insert mode |
-| `<leader>ff` | Find files |
+| `<leader>ff` | Find files while respecting ignore rules |
+| `<leader>fF` | Find files including hidden and ignored ones |
 | `<leader>fs` | Live grep |
 | `<leader>ee` | Toggle file explorer |
 | `<leader>lg` | Open LazyGit |
-| `gd` | Go to definition (via Telescope) |
-| `gR` | Show references (via Telescope) |
+| `<leader>gs` / `<leader>gD` | Browse Git status / diff |
+| `<leader>gm` | Open Fugitive’s three-way diff for a conflicted file |
+| `<leader>gb` / `<leader>gc` | Browse Git branches / commit history |
+| `<leader>gf` / `<leader>gB` | Find tracked files / show blame for the current line |
+| `<leader>gi` / `<leader>gI` | Browse open / all GitHub issues |
+| `<leader>gr` / `<leader>gR` | Browse open / all GitHub pull requests |
+| `gd` | Jump to the first definition |
+| `<leader>gd` | Pick from definitions |
+| `gR` | Show references in Snacks Picker |
 | `K` | Hover documentation |
 | `<leader>ca` | Code actions |
 | `<leader>rn` | Rename symbol |
