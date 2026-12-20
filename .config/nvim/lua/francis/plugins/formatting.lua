@@ -1,27 +1,28 @@
 -- Conform: Format-on-save using external formatters.
--- No external formatters yet: every language falls back to its LSP (rust-analyzer, clangd, ...).
+-- No external formatters yet: every language falls back to its LSP
+-- (rust-analyzer, clangd, ...).
 -- <leader>mp to manually format file or visual selection.
 return {
-    'stevearc/conform.nvim',
-    event = { 'BufReadPre', 'BufNewFile' },
-    config = function()
-        local conform = require 'conform'
+  'stevearc/conform.nvim',
+  event = { 'BufReadPre', 'BufNewFile' },
+  config = function()
+    local conform = require 'conform'
 
-        conform.setup {
-            formatters_by_ft = {},
-            format_on_save = {
-                lsp_fallback = true,
-                async = false,
-                timeout_ms = 3000,
-            },
-        }
+    conform.setup {
+      formatters_by_ft = {},
+      format_on_save = {
+        lsp_fallback = true,
+        async = false,
+        timeout_ms = 3000,
+      },
+    }
 
-        vim.keymap.set({ 'n', 'v' }, '<leader>mp', function()
-            conform.format {
-                lsp_fallback = true,
-                async = false,
-                timeout_ms = 1000,
-            }
-        end, { desc = 'Format file or range (in visual mode)' })
-    end,
+    vim.keymap.set({ 'n', 'v' }, '<leader>mp', function()
+      conform.format {
+        lsp_fallback = true,
+        async = false,
+        timeout_ms = 1000,
+      }
+    end, { desc = 'Format file or range (in visual mode)' })
+  end,
 }
