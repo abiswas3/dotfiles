@@ -26,3 +26,4 @@ install
 /.config/fish/completions/copilot.fish
 /bin
 /target/rust-analyzer/rust-analyzer/flycheck0
+/nvim.log
