@@ -52,18 +52,18 @@
       "$0"
     ]
   },
-  "Journal entry frontmatter": {
+  "Journal template": {
     "prefix": "journal",
     "body": [
       "+++",
-      "title = \"${1:Title}\"",
+      "title = \"${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}\"",
       "date = ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
-      "description = \"${2:One-line summary}\"",
+      "description = \"\"",
       "+++",
       "",
       "## Shape of the Day",
       "",
-      "${3}",
+      "${1}",
       "",
       "## Notes",
       "",

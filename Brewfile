@@ -7,6 +7,7 @@ brew "zellij"
 brew "fzf"
 brew "ripgrep"
 brew "fd"
+brew "gh"
 brew "lazygit"
 brew "btop"
 brew "htop"
@@ -28,4 +29,4 @@ brew "typst"
 # Terminals. kitty is the current default (config in .config/kitty); wezterm
 # config is kept while migrating to kitty + zellij everywhere.
 cask "kitty"
-cask "wezterm"
+# cask "wezterm"

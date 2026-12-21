@@ -11,6 +11,7 @@ install
 # .config/aerospace/aerospace.toml
 
 # Machine-specific app state / paths — never share these.
+.config/gh/hosts.yml
 .config/QtProject.conf
 .config/okularrc
 .config/okularpartrc
@@ -25,3 +26,4 @@ install
 /.config/fish/completions/copilot.fish
 /bin
 /target/rust-analyzer/rust-analyzer/flycheck0
+/nvim.log

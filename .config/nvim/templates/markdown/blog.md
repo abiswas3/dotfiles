@@ -1,9 +1,9 @@
 ---
 title: "${1:Title}"
 author: "Your Name"
-date: ${2:2025-10-02}
-category: "${3:category}"
-description: "${4:Description}"
+date: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}
+category: "${2:category}"
+description: "${3:Description}"
 bibliography: ../refs.bib
 ---
 
