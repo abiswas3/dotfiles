@@ -50,12 +50,13 @@ end, { desc = 'Toggle LSP inlay hints' })
 
 -- Writing mode: ZenMode + Pencil for distraction-free writing
 keymap.set('n', '<leader>pp', function()
-  vim.cmd 'ZenMode | Pencil'
-end, { desc = 'ZenMode + Pencil ON' })
+  -- vim.cmd 'ZenMode | Pencil'
+  vim.cmd 'PencilSoft'
+end, { desc = 'Pencil ON' })
 
 keymap.set('n', '<leader>pc', function()
-  vim.cmd 'close | PencilOff'
-end, { desc = 'ZenMode + Pencil OFF' })
+  vim.cmd 'PencilOff'
+end, { desc = 'Pencil OFF' })
 
 -- Git Fugitive bindings
 keymap.set('n', '<leader>gm', ':vertical Gdiffsplit!<CR>', { desc = 'Open Git merge diff' })

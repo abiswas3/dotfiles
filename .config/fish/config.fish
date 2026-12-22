@@ -35,6 +35,7 @@ alias ll='ls -lah'
 alias g='git'
 alias vi='nvim'
 alias inbox='nvim "$HOME/org/inbox.org"'
+alias journal='nvim "$HOME/Websites/JournalingTemplate/"'
 alias zl="zellij"
 alias lg="lazygit"
 alias ls="eza --icons=always"
