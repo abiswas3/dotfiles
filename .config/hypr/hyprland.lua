@@ -339,6 +339,7 @@ local cmdMod = "SUPER"
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + B", hl.dsp.window.close())
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- macOS-style app shortcuts
 hl.bind(cmdMod .. " + C", hl.dsp.send_shortcut({ mods = "CTRL", key = "C", window = "activewindow" }))
