@@ -16,6 +16,8 @@ return {
         local cmp = require 'cmp'
         local luasnip = require 'luasnip'
         local lspkind = require 'lspkind'
+        local macros = require 'francis.tex_macros'
+        cmp.register_source('tex_macros', macros)
 
         -- Load VS Code-style snippets from friendly-snippets
         require('luasnip.loaders.from_vscode').lazy_load()
@@ -57,11 +59,13 @@ return {
                 end, { 'i', 's' }),
             },
             sources = cmp.config.sources {
-                { name = 'nvim_lsp' },
-                { name = 'luasnip' },
+                { name = 'tex_macros' },
+                { name = 'nvim_lsp', entry_filter = macros.keep_entry },
+                { name = 'luasnip', entry_filter = macros.keep_entry },
                 { name = 'path' },
                 {
                     name = 'omni',
+                    entry_filter = macros.keep_entry,
                     option = {
                         disable_omnifuncs = { 'v:lua.vim.lsp.omnifunc' },
                     },
@@ -78,9 +82,10 @@ return {
         -- LaTeX files: prioritize omni-completion for \cite{} and \ref{}
         cmp.setup.filetype('tex', {
             sources = cmp.config.sources {
-                { name = 'omni' },
-                { name = 'nvim_lsp' },
-                { name = 'luasnip' },
+                { name = 'tex_macros' },
+                { name = 'omni', entry_filter = macros.keep_entry },
+                { name = 'nvim_lsp', entry_filter = macros.keep_entry },
+                { name = 'luasnip', entry_filter = macros.keep_entry },
                 { name = 'path' },
             },
         })
